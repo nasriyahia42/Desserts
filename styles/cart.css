@@ -1,0 +1,32 @@
+.cart {
+  background-color: white;
+  padding:20px;
+  width:35%;
+
+  border-radius: 15px;
+
+  display:flex;
+  flex-direction: column;
+} 
+.cart-header {
+  color: hsl(12, 71%, 45%);
+  font-size:25px;
+  font-weight:bold;
+}
+.empty-cart-img {
+  align-self: center;
+  margin-top:30px;
+  margin-bottom:20px;
+}
+.empty-cart-message {
+  align-self: center;
+  color:hsl(12, 20%, 44%);
+  font-size:14px;
+  font-weight:500;
+  margin-bottom:20px;
+}
+
+.empty-cart-container {
+  display:flex;
+  flex-direction: column;
+}
