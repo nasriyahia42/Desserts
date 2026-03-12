@@ -17,3 +17,7 @@ body{
 
   gap:30px;
 }
+
+.hidden {
+  display:none !important;
+}
