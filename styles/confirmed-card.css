@@ -1,0 +1,124 @@
+.confirmed-card {
+  display:flex;
+  position: fixed;
+  flex-direction: column;
+
+  top: 50%;
+  left:50%;
+
+  transform:translate(-50%, -50%);
+
+  width:600px;
+
+  background-color: white;
+
+  padding:40px;
+  border-radius: 15px;
+}
+
+.confirmed-card .confirmed-icon {
+  height: 40px;
+  width:40px;
+
+  margin-bottom: 20px;
+}
+.confirmed-card .title {
+  font-size: 30px;
+  font-weight:bold;
+  margin-bottom :5px;
+}
+.confirmed-card .subtitle {
+  color:gray;
+  margin-bottom: 20px;
+}
+
+.confirmed-card .new-order-button {
+  margin-top: 20px;
+
+  background-color: hsl(12, 71%, 45%);
+  color: white;
+  font-size: 18px;
+  font-weight: 500;
+  border:none;
+  padding: 20px 0 20px 0;
+  border-radius: 30px;
+
+  cursor: pointer;
+}
+
+.confirmed-card .order {
+  display:flex;
+  flex-direction: column;
+
+  background-color: hsl(13, 29%, 94%);
+  border-radius: 15px;
+}
+.confirmed-card .order-items {
+  padding: 0 20px 0 20px;
+  display:flex;
+  flex-direction: column;
+}
+
+.confirmed-card .order-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom-style:solid;
+  border-color:hsl(0, 0%, 84%);
+  border-width:1px;
+
+  padding: 20px 0 20px 0;
+}
+
+.confirmed-card .order-item-image {
+  width: 50px;
+  height: 50px;
+
+  border-radius: 10px;
+}
+
+.confirmed-card .order-item-info {
+  display:flex;
+  justify-content: space-between;
+}
+
+.confirmed-card .order-item-pricing {
+  display:flex;
+
+}
+.confirmed-card .order-item-details {
+  align-self: center;
+  margin-left: 15px;
+}
+.confirmed-card .order-item-name {
+  font-weight:600;
+}
+.confirmed-card .order-item-quantity {
+  color: hsl(12, 71%, 45%);
+  font-weight: bold;
+}
+
+.confirmed-card .order-item-price {
+  color: gray;
+  margin-left: 15px;
+}
+.confirmed-card .order-item-total {
+  font-weight: bold;
+}
+
+.confirmed-card .order-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+}
+
+.confirmed-card .order-total-label {
+  font-weight: 500;
+  color: gray;
+  font-size: 15px;
+}
+.confirmed-card .order-total-price {
+  font-weight: bold;
+  font-size: 25px;
+}

@@ -123,3 +123,7 @@
 
   cursor: pointer;
 }
+
+.confirm-order-button:hover {
+  background-color: hsl(14, 85%, 32%);
+}

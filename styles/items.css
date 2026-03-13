@@ -37,14 +37,6 @@
   color: hsl(12, 71%, 45%)
 }
 
-.add-to-cart {
-  display: flex;
-  justify-content: center;
-
-  font-weight: 600;
-  font-size:14px;
-}
-
 .add-to-cart-button {
   display: flex;
   align-items: center;
@@ -57,6 +49,11 @@
 
   border-radius: 30px;
 
+  align-self: center;   
+  font-weight: 600;
+  font-size:14px;
+
+
   border-color:hsl(12, 20%, 44%);
   border-style:solid;
   border-width:1px;
@@ -66,6 +63,16 @@
   bottom:22px;
 
   cursor:pointer;
+}
+
+.item-image.in-cart {
+  border-color: hsl(14, 86%, 42%);
+  border-style: solid;
+}
+
+.add-to-cart-button:hover {
+  color: hsl(14, 86%, 42%);
+  border-color:hsl(14, 86%, 42%);
 }
 
 @media (max-width: 1000px) {
