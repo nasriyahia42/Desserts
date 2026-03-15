@@ -2,13 +2,15 @@ import { items } from "../data/items.js";
 import { formatCurrency } from "./utils/money/money.js";
 import { addToCart } from "../data/cart.js";
 import { increaseQuantity , decreaseQuantity } from "../data/cart.js";
+import { getCartItem } from "../data/cart.js";
 
 
 let itemsHTML = '';
 
 items.forEach(item => {
+  
   itemsHTML += `
-    <div class="item">
+    <div class="item" data-item-id="${item.id}">
       <img class="item-image" src="${item.image}">
       <div class="add-to-cart-button js-add-to-cart-button-${item.id}" data-item-id="${item.id}">
         <img src="Assets/assets/images/icon-add-to-cart.svg">
@@ -23,22 +25,39 @@ items.forEach(item => {
       <div class="item-description">${item.name}</div>
       <div class="item-price">$${formatCurrency(item.priceCents)}</div>
     </div>
-  `;
+  `
 })
 
 document.querySelector('.js-items-grid').innerHTML = itemsHTML;
 
+document.querySelectorAll('.item').forEach(item => {
+  const itemId = item.dataset.itemId;
+  const cartItem = getCartItem(itemId);
+  if (cartItem) {
+    const quantity = cartItem.quantity;
+
+    if (quantity > 0) {
+      displayAddedToCart(itemId);
+      updateQuantityHTML(itemId,quantity);
+    } else if (quantity <= 0) {
+      displayAddToCart(itemId);     
+    };
+  };
+
+});
+
 document.querySelectorAll('.add-to-cart-button').forEach(button => {
+  const itemId = button.dataset.itemId; 
   button.addEventListener('click',() => {
-    const itemId = button.dataset.itemId; 
     addToCart(itemId);
     displayAddedToCart(itemId);
+    updateQuantityHTML(itemId , getCartItem(itemId).quantity);
   });
 });
 
 document.querySelectorAll('.decrease-quantity-icon').forEach(button => {
+  const itemId = button.dataset.itemId; 
   button.addEventListener('click',() => {
-    const itemId = button.dataset.itemId;
     decreaseQuantity(itemId);
   });
 });
@@ -51,8 +70,8 @@ document.querySelectorAll('.increase-quantity-icon').forEach(button => {
 });
 
 export function displayAddToCart(itemId) {
-  document.querySelector(`.js-add-to-cart-button-${itemId}`).classList.remove('hidden');
   document.querySelector(`.js-added-to-cart-${itemId}`).classList.add('hidden');
+  document.querySelector(`.js-add-to-cart-button-${itemId}`).classList.remove('hidden');
 }
 export function displayAddedToCart(itemId) {
   document.querySelector(`.js-add-to-cart-button-${itemId}`).classList.add('hidden');
@@ -61,4 +80,4 @@ export function displayAddedToCart(itemId) {
 
 export function updateQuantityHTML(itemId , quantity) {
   document.querySelector(`.js-item-quantity-${itemId}`).innerHTML = quantity;
-}
+};
