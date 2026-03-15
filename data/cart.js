@@ -39,7 +39,12 @@ export function decreaseQuantity(itemId) {
 
   if (cartItem.quantity <= 0) {
     displayAddToCart(itemId);
+    deleteCartItem(itemId);
+  } else {
+    updateQuantityHTML(itemId,cartItem.quantity);
   }
+}
 
-  updateQuantityHTML(itemId,cartItem.quantity);
+function deleteCartItem(itemId) {
+  cart = cart.filter(cartItem => cartItem.quantity!=0);
 }
