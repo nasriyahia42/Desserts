@@ -65,6 +65,30 @@
   cursor:pointer;
 }
 
+.added-to-cart {
+  display: flex;
+  align-items: center;
+  justify-content:space-between;
+  gap:10px;
+
+  background-color: hsl(12, 71%, 45%);
+
+  padding:10px  10px;
+
+  border-radius: 30px;
+
+  align-self: center;   
+  font-weight: 600;
+  font-size:14px;
+
+  position:relative;
+
+  bottom:22px;
+
+  cursor:pointer;
+  width: 127.950px;
+}
+
 .item-image.in-cart {
   border-color: hsl(14, 86%, 42%);
   border-style: solid;
@@ -73,6 +97,25 @@
 .add-to-cart-button:hover {
   color: hsl(14, 86%, 42%);
   border-color:hsl(14, 86%, 42%);
+}
+
+.item-quantity {
+  color:white;
+}
+
+.decrease-quantity-icon,.increase-quantity-icon {
+  border-style: solid;
+  border-color: white;
+  border-width:2px;
+  border-radius:100%;
+  padding:5px;
+
+  width:8px;
+  height:8px;
+}
+.decrease-quantity-icon:hover , .increase-quantity-icon:hover {
+  background-color:white;
+  color: hsl(12, 71%, 45%);
 }
 
 @media (max-width: 1000px) {
