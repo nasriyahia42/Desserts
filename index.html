@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="styles/items.css">
   <link rel="stylesheet" href="styles/cart.css">
   <link rel="stylesheet" href="styles/confirmed-card.css">
+  <link rel="stylesheet" href="styles/overlay.css">
   <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -31,9 +32,9 @@
         </div>
       </div>
     </div>
-    <div class="cart">
+    <div class="cart js-cart">
       <div class="cart-header">Your Cart (0)</div>
-      <div class="empty-cart-container hidden" >
+      <div class="empty-cart-container" >
         <img class="empty-cart-img" src="Assets/assets/images/illustration-empty-cart.svg">
         <div class="empty-cart-message">Your added items will appear here</div>
       </div>
@@ -139,6 +140,8 @@
     </div>
     <button class="new-order-button">Start New Order</button>
   </div>
+  <div class="overlay js-overlay hidden"></div>
   <script src="scripts/items.js" type="module"></script>
   <script src="scripts/cart.js" type="module"></script>
+  <script src="scripts/confirmedCard.js" type="module"></script>
 </body>
